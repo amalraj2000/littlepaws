@@ -3,6 +3,7 @@ import { useState } from "react";
 import { WhatsAppIcon } from "./Icons";
 import { ButtonLink } from "./Button";
 import { TopBar } from "./TopBar";
+import { LangToggle, T } from "./LangProvider";
 import { GENERAL_MESSAGE, SHOP, waLink } from "@/lib/data";
 
 const LINKS = [
@@ -25,7 +26,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <path d="M32 27c9 0 19 8 19 17 0 7-6 10-11 10-3 0-5-1-8-1s-5 1-8 1c-5 0-11-3-11-10 0-9 10-17 19-17Z" />
       </svg>
       <span className="font-logo whitespace-nowrap leading-[0.95] font-extrabold uppercase">
-        <span className="block text-lg tracking-wide">Little Paws</span>
+        <span className="block text-base tracking-wide sm:text-lg">Little Paws</span>
         <span className="block text-[10px] font-bold tracking-[0.3em]">Pet Shop</span>
       </span>
     </span>
@@ -42,13 +43,14 @@ export function Navbar() {
         <ul className="hidden items-center gap-7 md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="font-bold text-ink/80 transition hover:text-forest">{l.label}</a>
+              <a href={l.href} className="font-bold text-ink/80 transition hover:text-forest"><T>{l.label}</T></a>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <LangToggle />
           <ButtonLink href={waLink(GENERAL_MESSAGE)} variant="whatsapp" external className="!px-3 !py-2 sm:!px-4" >
-            <WhatsAppIcon /> <span className="max-sm:sr-only">WhatsApp Us</span>
+            <WhatsAppIcon /> <span className="max-sm:sr-only"><T>WhatsApp Us</T></span>
           </ButtonLink>
           <button
             type="button"
@@ -69,12 +71,12 @@ export function Navbar() {
           <ul className="flex flex-col">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg py-3 text-lg font-bold text-ink">{l.label}</a>
+                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg py-3 text-lg font-bold text-ink"><T>{l.label}</T></a>
               </li>
             ))}
           </ul>
           <ButtonLink href={waLink(GENERAL_MESSAGE)} variant="whatsapp" external className="mt-2 w-full">
-            <WhatsAppIcon /> WhatsApp Us
+            <WhatsAppIcon /> <T>WhatsApp Us</T>
           </ButtonLink>
         </div>
       )}

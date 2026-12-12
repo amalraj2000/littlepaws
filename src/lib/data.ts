@@ -100,7 +100,46 @@ export const CATEGORIES: Category[] = [
 
 export type Product = { name: string; category: string; categoryId: string; image: string; alt: string };
 
+type Pic = { image: string; alt: string };
+const SHOP_AQUARIUMS = "/shop/aquariums.jpg";
+
+// Illustrative stock photos (Unsplash), one per product type. Replace with real product photos.
+const PRODUCT_PICS: Record<string, Pic> = {
+  "Dog food": { image: "1558788353-f76d92427f16", alt: "Golden retriever looking at the camera" },
+  "Treats and biscuits": { image: "1568640347023-a616a30bc3bd", alt: "Bone-shaped dog biscuits on a pink background" },
+  "Collars and leashes": { image: "1543466835-00a7907e9de1", alt: "Smiling beagle wearing a collar" },
+  "Harnesses": { image: "1530281700549-e82e7bf110d6", alt: "Dog running through shallow water at the beach" },
+  "Toys": { image: "1561037404-61cd46aa615b", alt: "Black, white and tan dog with floppy ears" },
+  "Grooming accessories": { image: IMAGES.grooming, alt: "Golden retriever being groomed" },
+  "Feeding bowls": { image: "1576201836106-db1758fd1c97", alt: "Puppy walking outdoors at sunset" },
+  "Beds and comfort accessories": { image: "1535930749574-1399327ce78f", alt: "Dog wearing glasses resting beside an open book" },
+  "Cat food": { image: "1519052537078-e6302a4968d4", alt: "Orange cat lying on a wooden floor" },
+  "Drools Real Chicken Adult Cat Dry Food": { image: "1495360010541-f48722b34f7d", alt: "Tabby cat sitting on stairs" },
+  "Drools cat food": { image: "1495360010541-f48722b34f7d", alt: "Tabby cat sitting on stairs" },
+  "Me-O cat food": { image: "1518791841217-8f162f1e1131", alt: "Tabby cat lying on a sofa" },
+  "Cat treats": { image: "1529778873920-4da4926a72c2", alt: "Tabby kitten sitting outdoors" },
+  "Cat toys": { image: "1592194996308-7b43878e84a6", alt: "Cat reaching up a paw playfully" },
+  "Litter and litter accessories": { image: "1494256997604-768d1f608cac", alt: "Cat peeking from under a blanket" },
+  "Grooming products": { image: "1573865526739-10659fec78a5", alt: "Long-haired ginger cat lying on a table" },
+  "Collars and other accessories": { image: "1533738363-b7f9aef128ce", alt: "Grey cat wearing round sunglasses" },
+  "Fish food": { image: IMAGES.goldfish, alt: "Orange goldfish on a dark background" },
+  "Aquarium accessories": { image: "1520301255226-bf5f144451c1", alt: "Goldfish swimming among aquarium plants" },
+  "Fish tanks": { image: SHOP_AQUARIUMS, alt: "Rows of glass fish tanks at Little Paws" },
+  "Filters and air pumps": { image: IMAGES.clownfish, alt: "Clownfish swimming in an aquarium" },
+  "Decorative aquarium items": { image: "1520301255226-bf5f144451c1", alt: "Aquarium with plants and decorations" },
+  "Aquarium maintenance accessories": { image: SHOP_AQUARIUMS, alt: "Maintained glass aquariums with plants" },
+  "General pet-care products": { image: IMAGES.hamster, alt: "Hamster holding its paws together" },
+  "Feeding accessories": { image: "1548767797-d8c844163c4c", alt: "Guinea pigs eating carrots" },
+  "Cleaning accessories": { image: "1444212477490-ca407925329e", alt: "Three puppies sitting on a street" },
+  "Everyday pet essentials": { image: "1415369629372-26f2fe60c467", alt: "Person playing with a pet cat" },
+};
+
+const EXTRA_CAT_PRODUCTS = ["Drools Real Chicken Adult Cat Dry Food"];
+
 // One entry per product type from the shop's category list. No prices or stock are asserted.
 export const PRODUCTS: Product[] = CATEGORIES.flatMap((c) =>
-  c.items.map((name) => ({ name, category: c.title, categoryId: c.id, image: c.image, alt: `${name} for ${c.title.toLowerCase()}` })),
+  [...c.items, ...(c.id === "cats" ? EXTRA_CAT_PRODUCTS : [])].map((name) => {
+    const pic = PRODUCT_PICS[name] ?? { image: c.image, alt: c.alt };
+    return { name, category: c.title, categoryId: c.id, image: pic.image, alt: pic.alt };
+  }),
 );

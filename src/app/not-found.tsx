@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Navbar";
+import { T } from "@/components/LangProvider";
 import { ButtonLink } from "@/components/Button";
 import { WhatsAppIcon } from "@/components/Icons";
 import { GENERAL_MESSAGE, waLink } from "@/lib/data";
@@ -60,11 +61,11 @@ export default function NotFound() {
           <p className="font-display text-7xl font-semibold text-forest sm:text-9xl" aria-hidden="true">404</p>
           <Cat />
         </div>
-        <h1 className="mt-6 text-3xl font-semibold text-forest sm:text-4xl">Oops! This page ran off.</h1>
-        <p className="mt-3 max-w-md text-ink/75">We sniffed everywhere but couldn&apos;t find the page you were looking for. Let&apos;s get you back to the shop.</p>
+        <h1 className="mt-6 text-3xl font-semibold text-forest sm:text-4xl"><T>Oops! This page ran off.</T></h1>
+        <p className="mt-3 max-w-md text-ink/75"><T>{"We sniffed everywhere but couldn't find the page you were looking for. Let's get you back to the shop."}</T></p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/">Back to Home</ButtonLink>
-          <ButtonLink href={waLink(GENERAL_MESSAGE)} variant="whatsapp" external><WhatsAppIcon /> WhatsApp Us</ButtonLink>
+          <ButtonLink href="/"><T>Back to Home</T></ButtonLink>
+          <ButtonLink href={waLink(GENERAL_MESSAGE)} variant="whatsapp" external><WhatsAppIcon /> <T>WhatsApp Us</T></ButtonLink>
         </div>
       </main>
     </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { T } from "./LangProvider";
 import { ButtonLink } from "./Button";
 import { Paw, WhatsAppIcon } from "./Icons";
 import { GENERAL_MESSAGE, IMAGES, SHOP, img, waLink } from "@/lib/data";
@@ -13,27 +14,27 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 md:grid-cols-2 md:py-20">
         <div className="rise">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-leaf px-4 py-1.5 text-sm font-bold text-forest">
-            <Paw className="h-4 w-4" /> Pet shop in Palazhi, Kozhikode
+            <Paw className="h-4 w-4" /> <T>Pet shop in Palazhi, Kozhikode</T>
           </p>
           <h1 className="text-4xl leading-[1.1] font-semibold text-forest sm:text-5xl lg:text-6xl">
-            Everything Your Pet Needs, <span className="text-amber-dark">All in One Place.</span>
+            <T>Everything Your Pet Needs,</T> <span className="text-amber-dark"><T>All in One Place.</T></span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-ink/80">
-            From nutritious food to playful toys and everyday essentials, Little Paws helps you give your pets the care, comfort, and happiness they deserve.
+            <T>From nutritious food to playful toys and everyday essentials, Little Paws helps you give your pets the care, comfort, and happiness they deserve.</T>
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#shop">Explore Products</ButtonLink>
+            <ButtonLink href="#shop"><T>Explore Products</T></ButtonLink>
             <ButtonLink href={waLink(GENERAL_MESSAGE)} variant="whatsapp" external>
-              <WhatsAppIcon /> Contact Us on WhatsApp
+              <WhatsAppIcon /> <T>Contact Us on WhatsApp</T>
             </ButtonLink>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-bold text-forest">
             {HIGHLIGHTS.map((h) => (
-              <li key={h} className="flex items-center gap-2"><Paw className="h-4 w-4 text-amber-dark" />{h}</li>
+              <li key={h} className="flex items-center gap-2"><Paw className="h-4 w-4 text-amber-dark" /><T>{h}</T></li>
             ))}
           </ul>
           <p className="mt-5 inline-block rounded-2xl bg-amber/25 px-4 py-2 text-sm font-bold text-forest-dark">
-            Open {SHOP.hours} · {SHOP.hoursSunday}<br />Home delivery: call or WhatsApp to order
+            <T>Open</T> <T>{SHOP.hours}</T> · <T>{SHOP.hoursSunday}</T><br /><T>Home delivery: call or WhatsApp to order</T>
           </p>
         </div>
         <div className="relative mx-auto w-full max-w-lg pb-4 md:pb-0">
