@@ -201,12 +201,9 @@ function ProductForm({ product, categories, onDone }: { product: CatalogProduct 
         />
       </label>
       <label className="block text-sm font-bold">Details
-        <textarea name="details" rows={4} maxLength={2000} defaultValue={product?.details} placeholder="Brand, size, who it is for…" className={input} />
+        <textarea name="details" rows={6} maxLength={5000} defaultValue={product?.details} placeholder="Brand, size, who it is for…" className={input} />
       </label>
       <PhotosField photos={photos} setPhotos={setPhotos} onUploaded={(u) => setFresh((f) => [...f, u])} />
-      <label className="block text-sm font-bold">Photo description <span className="font-normal text-ink/60">(optional, for screen readers)</span>
-        <input name="imageAlt" maxLength={200} defaultValue={product?.alt === product?.name ? "" : product?.alt} className={input} />
-      </label>
       <label className="flex items-center gap-2 text-sm font-bold">
         <input type="checkbox" name="visible" defaultChecked={product?.visible ?? true} className="h-5 w-5" /> Show on the website
       </label>

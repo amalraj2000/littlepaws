@@ -84,7 +84,7 @@ export function ProductModal({ product, onClose }: { product: CatalogProduct; on
             </>
           )}
         </div>
-        <div className="flex flex-col p-6">
+        <div className="flex flex-col px-6 pt-6 pb-0">
           <button type="button" onClick={onClose} aria-label="Close" className="absolute top-3 right-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-2xl shadow hover:bg-white">×</button>
           <p className="text-xs font-extrabold tracking-wide text-amber-dark uppercase"><T>{product.category}</T></p>
           <h2 className="mt-1 text-2xl font-semibold text-forest sm:text-3xl"><T>{product.name}</T></h2>
@@ -94,16 +94,23 @@ export function ProductModal({ product, onClose }: { product: CatalogProduct; on
           <p className="mt-4 text-2xl font-extrabold text-ink">
             {product.price !== null ? <>₹{product.price.toLocaleString("en-IN")}</> : <span className="text-base font-bold text-ink/70"><T>Ask for price & availability</T></span>}
           </p>
-          {product.details && <p className="mt-3 text-ink/80 [overflow-wrap:anywhere] whitespace-pre-line">{product.details}</p>}
-          <a
-            href={waLink(orderMessage(product.name, product.price))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#128C4A] px-6 py-3 font-bold text-white transition hover:bg-[#0d6e3a] md:mt-auto"
-          >
-            <WhatsAppIcon /> <T>Order on WhatsApp</T>
-          </a>
-          <p className="mt-2 text-center text-xs text-ink/60"><T>The shop confirms price and availability on WhatsApp.</T></p>
+          {product.details && (
+            <div className="mt-4">
+              <h3 className="text-sm font-extrabold tracking-wide text-forest uppercase"><T>Details</T></h3>
+              <p className="mt-1 text-ink/80 [overflow-wrap:anywhere] whitespace-pre-line">{product.details}</p>
+            </div>
+          )}
+          <div className="sticky bottom-0 -mx-6 mt-6 bg-white px-6 pt-3 pb-4 shadow-[0_-8px_12px_-8px_rgba(0,0,0,0.15)] md:static md:mt-auto md:shadow-none">
+            <a
+              href={waLink(orderMessage(product.name, product.price))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#128C4A] px-6 py-3 font-bold text-white transition hover:bg-[#0d6e3a]"
+            >
+              <WhatsAppIcon /> <T>Order on WhatsApp</T>
+            </a>
+            <p className="mt-2 text-center text-xs text-ink/60"><T>The shop confirms price and availability on WhatsApp.</T></p>
+          </div>
         </div>
       </div>
     </dialog>

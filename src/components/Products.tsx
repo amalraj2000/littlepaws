@@ -34,7 +34,16 @@ function ProductCard({ p, onOpen }: { p: CatalogProduct; onOpen: () => void }) {
         <h3 className="mt-1 text-base leading-tight font-semibold text-forest sm:text-lg">
           <button type="button" onClick={onOpen} aria-label={`View details for ${p.name}`} className="text-left hover:underline"><T>{p.name}</T></button>
         </h3>
-        {p.details && <p className="mt-1 line-clamp-3 text-xs text-ink/70 sm:text-sm">{p.details}</p>}
+        {p.details && (
+          <div className="mt-1">
+            <p className="line-clamp-2 text-xs whitespace-pre-line text-ink/70 [overflow-wrap:anywhere] sm:text-sm">{p.details}</p>
+            {(p.details.length > 70 || p.details.includes("\n")) && (
+              <button type="button" onClick={onOpen} aria-label={`More details about ${p.name}`} className="mt-0.5 text-xs font-extrabold text-forest underline-offset-2 hover:underline sm:text-sm">
+                <T>More details</T> →
+              </button>
+            )}
+          </div>
+        )}
         <p className="mt-1 mb-3 text-xs font-bold text-ink/70 sm:text-sm">
           {p.price !== null ? <>₹{p.price.toLocaleString("en-IN")}</> : <T>Ask for price & availability</T>}
         </p>

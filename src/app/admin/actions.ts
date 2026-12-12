@@ -82,7 +82,7 @@ export async function saveProduct(formData: FormData): Promise<Result> {
   const id = Number(formData.get("id")) || 0;
   const name = text(formData, "name", 120);
   const categoryId = Number(formData.get("categoryId"));
-  const details = text(formData, "details", 2000);
+  const details = text(formData, "details", 5000);
   const status = text(formData, "status", 20);
   const priceRaw = text(formData, "price", 10);
   const visible = formData.get("visible") === "on" ? 1 : 0;

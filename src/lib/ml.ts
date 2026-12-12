@@ -34,6 +34,8 @@ export const ML: Record<string, string> = {
   "Photos are illustrative stock images.": "ചിത്രങ്ങൾ മാതൃകയായി ഉപയോഗിച്ച സ്റ്റോക്ക് ഫോട്ടോകളാണ്.",
   "Drools Real Chicken Adult Cat Dry Food": "ഡ്രൂൾസ് റിയൽ ചിക്കൻ അഡൾട്ട് ക്യാറ്റ് ഡ്രൈ ഫുഡ്",
   "The shop confirms price and availability on WhatsApp.": "വിലയും ലഭ്യതയും കട വാട്സ്ആപ്പിൽ സ്ഥിരീകരിക്കും.",
+  "More details": "കൂടുതൽ വിവരങ്ങൾ",
+  "Details": "വിവരങ്ങൾ",
   "In stock": "സ്റ്റോക്കുണ്ട്",
   "Out of stock": "സ്റ്റോക്കില്ല",
   "Coming soon": "ഉടൻ വരുന്നു",
