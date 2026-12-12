@@ -28,6 +28,7 @@ export function Footer() {
           <h2 className="font-display text-lg font-semibold text-white">Visit us</h2>
           <address className="mt-3 not-italic">{SHOP.address}</address>
           <p className="mt-2"><a href={`tel:${SHOP.phoneTel}`} className="font-bold hover:text-amber">{SHOP.phoneDisplay}</a></p>
+          <p className="mt-2"><a href={`tel:${SHOP.phone2Tel}`} className="font-bold hover:text-amber">{SHOP.phone2Display}</a></p>
           <p className="mt-2"><a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-amber">Get directions</a></p>
           <a href={waLink(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#128C4A] px-5 py-2 font-bold text-white hover:bg-[#0d6e3a]">
             <WhatsAppIcon /> WhatsApp Us

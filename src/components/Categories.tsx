@@ -7,7 +7,7 @@ function CategoryCard({ c }: { c: Category }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-md ring-1 ring-forest/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden">
-        <Image src={img(c.image, 800)} alt={c.alt} fill loading="lazy" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 90vw" className="object-cover transition duration-500 group-hover:scale-105" />
+        <Image src={c.image.startsWith("/") ? c.image : img(c.image, 800)} alt={c.alt} fill loading="lazy" sizes="(min-width:1024px) 280px, (min-width:640px) 45vw, 90vw" className="object-cover transition duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-2xl font-semibold text-forest">{c.title}</h3>

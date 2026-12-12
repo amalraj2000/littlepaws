@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { IMAGES, img } from "@/lib/data";
+import { SHOP_PHOTOS } from "@/lib/data";
 import { SectionHeading } from "./SectionHeading";
 import { ButtonLink } from "./Button";
 
@@ -37,16 +37,16 @@ export function About() {
     <section id="about" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
       <div className="relative">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border-8 border-white shadow-xl">
-          <Image src={img(IMAGES.catDog, 900)} alt="A cat and a dog snuggling together in the grass" fill loading="lazy" sizes="(min-width:768px) 540px, 90vw" className="object-cover" />
+          <Image src="/shop/storefront.jpg" alt="Little Paws Pet Shop storefront in Palazhi, Kozhikode" fill loading="lazy" sizes="(min-width:768px) 540px, 90vw" className="object-cover" />
         </div>
       </div>
       <div>
         <SectionHeadingLeft />
         <p className="mt-4 text-ink/80">
-          Little Paws Pet Shop helps pet owners find food, accessories, and everyday essentials for their beloved animals, whether you share your home with a dog, a cat, a tank of fish, or another small companion.
+          Little Paws Pet Shop helps pet owners find food, accessories, and everyday essentials for their beloved animals, whether you share your home with a dog, a cat, a bird, a tank of fish, or another small companion. Feeding, grooming and aquarium set-up questions are always welcome.
         </p>
         <p className="mt-3 text-ink/80">
-          The shop is owned by Salil and is located in Palazhi, Pantheeramkavu, Kozhikode. Drop in, or message on WhatsApp to ask about products and availability.
+          The shop is owned by Salil V and is located in Palazhi, Pantheeramkavu, Kozhikode, near Bharath Petrol Pump. Drop in, or message on WhatsApp to ask about products and availability.
         </p>
         <div className="mt-6"><ButtonLink href="#contact" variant="accent">Get in Touch</ButtonLink></div>
       </div>
@@ -60,6 +60,21 @@ function SectionHeadingLeft() {
       <p className="text-sm font-extrabold tracking-widest text-amber-dark uppercase">About Us</p>
       <h2 className="mt-2 text-3xl font-semibold text-forest sm:text-4xl">A Little More Love for Every Paw.</h2>
     </>
+  );
+}
+
+export function Gallery() {
+  return (
+    <section className="mx-auto max-w-6xl px-4 pb-16">
+      <SectionHeading eyebrow="Inside the Shop" title="Come say hello" />
+      <div className="grid gap-4 sm:grid-cols-3">
+        {SHOP_PHOTOS.map((p) => (
+          <div key={p.src} className="relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-white shadow-md">
+            <Image src={p.src} alt={p.alt} fill loading="lazy" sizes="(min-width:640px) 33vw, 90vw" className="object-cover transition duration-500 hover:scale-105" />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

@@ -1,12 +1,15 @@
 export const SHOP = {
   name: "Little Paws Pet Shop",
-  owner: "Salil",
+  owner: "Salil V",
   address: "7R2R+49R, Palazhi, Pantheeramkavu, Kerala 673014, India",
   plusCode: "7R2R+49R",
   locality: "Palazhi, Pantheeramkavu, Kozhikode",
   phoneDisplay: "+91 90726 83385",
   phoneTel: "+919072683385",
   whatsapp: "919072683385",
+  phone2Display: "+91 89434 10634",
+  phone2Tel: "+918943410634",
+  landmark: "Near Bharath Petrol Pump, Palazhi",
 };
 
 export const mapsQuery = encodeURIComponent(`${SHOP.plusCode} Palazhi Pantheeramkavu Kerala 673014`);
@@ -40,6 +43,12 @@ export const IMAGES = {
   hamster: "1425082661705-1834bfd09dca",
 };
 
+export const SHOP_PHOTOS = [
+  { src: "/shop/storefront.jpg", alt: "Little Paws Pet Shop storefront with the logo sign, fish and bird window art" },
+  { src: "/shop/shelves.jpg", alt: "Shelves stocked with dog and cat food, accessories and aquariums inside the shop" },
+  { src: "/shop/aquariums.jpg", alt: "Rows of glass aquariums with fish and plants at Little Paws" },
+];
+
 export type Category = {
   id: string;
   title: string;
@@ -70,8 +79,8 @@ export const CATEGORIES: Category[] = [
     id: "fish",
     title: "Fish & Aquariums",
     blurb: "Fish food and aquarium gear to keep your underwater world thriving.",
-    image: IMAGES.clownfish,
-    alt: "Orange clownfish swimming in an aquarium",
+    image: "/shop/aquariums.jpg",
+    alt: "Rows of glass aquariums with fish and plants at Little Paws",
     items: ["Fish food", "Aquarium accessories", "Fish tanks", "Filters and air pumps", "Decorative aquarium items", "Aquarium maintenance accessories"],
   },
   {

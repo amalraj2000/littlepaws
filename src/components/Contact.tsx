@@ -32,7 +32,10 @@ export function Contact() {
             <p className="mt-3 flex items-center gap-3">
               <PhoneIcon className="h-5 w-5 shrink-0 text-amber-dark" />
               <a href={`tel:${SHOP.phoneTel}`} className="font-bold text-forest underline-offset-4 hover:underline">{SHOP.phoneDisplay}</a>
+              <span aria-hidden="true">·</span>
+              <a href={`tel:${SHOP.phone2Tel}`} className="font-bold text-forest underline-offset-4 hover:underline">{SHOP.phone2Display}</a>
             </p>
+            <p className="mt-2 text-sm text-ink/70">{SHOP.landmark}</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={waLink()} variant="whatsapp" external><WhatsAppIcon /> WhatsApp</ButtonLink>
               <ButtonLink href={`tel:${SHOP.phoneTel}`} variant="outline"><PhoneIcon /> Call</ButtonLink>
