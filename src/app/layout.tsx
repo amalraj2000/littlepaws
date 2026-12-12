@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Fredoka } from "next/font/google";
+import { Nunito, Fredoka, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SHOP } from "@/lib/data";
 
 const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], display: "swap" });
+const playfair = Playfair_Display({ variable: "--font-logo", subsets: ["latin"], display: "swap" });
 const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], display: "swap" });
 
 const title = "Little Paws Pet Shop | Pet Food & Accessories in Kozhikode";
@@ -37,7 +38,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${nunito.variable} ${fredoka.variable}`}>
+    <html lang="en" className={`${nunito.variable} ${fredoka.variable} ${playfair.variable}`}>
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}

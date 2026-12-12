@@ -10,6 +10,7 @@
   --color-amber-dark: #c77d0a;
   --color-ink: #26302b;
   --font-sans: var(--font-nunito);
+  --font-logo: var(--font-logo);
   --font-display: var(--font-fredoka);
 }
 
