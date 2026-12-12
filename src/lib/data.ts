@@ -93,16 +93,9 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-export type Product = { name: string; category: string; image: string; alt: string };
+export type Product = { name: string; category: string; categoryId: string; image: string; alt: string };
 
-// SAMPLE products only — replace with real inventory. No prices or stock are asserted.
-export const SAMPLE_PRODUCTS: Product[] = [
-  { name: "Premium dog food", category: "Dogs", image: IMAGES.dog, alt: "Dog looking happy" },
-  { name: "Cat food", category: "Cats", image: IMAGES.catDog, alt: "Cat and dog cuddling in the grass" },
-  { name: "Dog chew toys", category: "Dogs", image: IMAGES.frenchie, alt: "French bulldog in a yellow sweater" },
-  { name: "Pet collars and leashes", category: "Dogs", image: IMAGES.heroDogCat, alt: "Corgi and terrier running outdoors" },
-  { name: "Cat toys", category: "Cats", image: IMAGES.cat, alt: "Alert black and white cat" },
-  { name: "Fish food", category: "Fish & Aquariums", image: IMAGES.goldfish, alt: "Orange goldfish on a dark background" },
-  { name: "Aquarium filters", category: "Fish & Aquariums", image: IMAGES.clownfish, alt: "Clownfish in an aquarium" },
-  { name: "Pet feeding bowls", category: "Other Pet Essentials", image: IMAGES.grooming, alt: "Golden retriever being cared for" },
-];
+// One entry per product type from the shop's category list. No prices or stock are asserted.
+export const PRODUCTS: Product[] = CATEGORIES.flatMap((c) =>
+  c.items.map((name) => ({ name, category: c.title, categoryId: c.id, image: c.image, alt: `${name} for ${c.title.toLowerCase()}` })),
+);
