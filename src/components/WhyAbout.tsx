@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { SHOP_PHOTOS } from "@/lib/data";
+import { DELIVERY_MESSAGE, SHOP, SHOP_PHOTOS, waLink } from "@/lib/data";
 import { SectionHeading } from "./SectionHeading";
 import { ButtonLink } from "./Button";
+import { PhoneIcon, WhatsAppIcon } from "./Icons";
 
 const FEATURES = [
   { icon: "🐾", title: "Products for Different Pets", text: "Essentials for dogs, cats, fish, and more." },
@@ -9,6 +10,26 @@ const FEATURES = [
   { icon: "💬", title: "Friendly Assistance", text: "Contact the shop to ask about products and availability." },
   { icon: "📍", title: "Local Pet Shop", text: "Conveniently located in Palazhi, Pantheeramkavu, Kozhikode." },
 ];
+
+export function Delivery() {
+  return (
+    <section className="mx-auto max-w-6xl px-4 pb-16">
+      <div className="flex flex-col items-center gap-6 rounded-[2rem] bg-amber/25 p-8 text-center ring-1 ring-amber/40 md:flex-row md:justify-between md:text-left">
+        <div>
+          <p className="text-sm font-extrabold tracking-widest text-amber-dark uppercase">Home Delivery Available</p>
+          <h2 className="mt-1 text-2xl font-semibold text-forest sm:text-3xl">Order by call or WhatsApp</h2>
+          <p className="mt-2 max-w-xl text-ink/80">
+            Can&apos;t visit the shop? Call or chat on WhatsApp to place your order for home delivery. Shop hours: {SHOP.hours}, {SHOP.hoursSunday}. Prices and delivery details are confirmed by the shop when you order.
+          </p>
+        </div>
+        <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto">
+          <ButtonLink href={waLink(DELIVERY_MESSAGE)} variant="whatsapp" external><WhatsAppIcon /> Order on WhatsApp</ButtonLink>
+          <ButtonLink href={`tel:${SHOP.phoneTel}`} variant="outline"><PhoneIcon /> Call {SHOP.phoneDisplay}</ButtonLink>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function Why() {
   return (

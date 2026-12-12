@@ -25,6 +25,10 @@ const jsonLd = {
   "@type": "PetStore",
   name: SHOP.name,
   telephone: SHOP.phoneTel,
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "21:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:00", closes: "13:00" },
+  ],
   sameAs: [SHOP.instagram],
   founder: { "@type": "Person", name: SHOP.owner },
   address: {

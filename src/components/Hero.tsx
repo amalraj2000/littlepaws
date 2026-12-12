@@ -3,7 +3,7 @@ import { ButtonLink } from "./Button";
 import { Paw, WhatsAppIcon } from "./Icons";
 import { GENERAL_MESSAGE, IMAGES, img, waLink } from "@/lib/data";
 
-const HIGHLIGHTS = ["Food & Nutrition", "Toys & Accessories", "Care for Every Pet"];
+const HIGHLIGHTS = ["Food & Nutrition", "Toys & Accessories", "Care for Every Pet", "Home Delivery"];
 
 export function Hero() {
   return (

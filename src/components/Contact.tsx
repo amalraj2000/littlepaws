@@ -36,6 +36,8 @@ export function Contact() {
               <a href={`tel:${SHOP.phone2Tel}`} className="font-bold text-forest underline-offset-4 hover:underline">{SHOP.phone2Display}</a>
             </p>
             <p className="mt-2 text-sm text-ink/70">{SHOP.landmark}</p>
+            <p className="mt-3"><span className="font-bold">Hours:</span> {SHOP.hours}<br />{SHOP.hoursSunday}</p>
+            <p className="mt-1"><span className="font-bold">Home delivery:</span> order by call or WhatsApp</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={waLink()} variant="whatsapp" external><WhatsAppIcon /> WhatsApp</ButtonLink>
               <ButtonLink href={`tel:${SHOP.phoneTel}`} variant="outline"><PhoneIcon /> Call</ButtonLink>

@@ -10,6 +10,8 @@ export const SHOP = {
   phone2Display: "+91 89434 10634",
   phone2Tel: "+918943410634",
   instagram: "https://www.instagram.com/i.am.littlepaws",
+  hours: "Mon–Sat 9:00 AM – 9:00 PM",
+  hoursSunday: "Sun 9:00 AM – 1:00 PM",
   landmark: "Near Bharath Petrol Pump, Palazhi",
 };
 
@@ -21,6 +23,8 @@ export function waLink(message?: string) {
   const base = `https://wa.me/${SHOP.whatsapp}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+export const DELIVERY_MESSAGE = "Hi Little Paws Pet Shop, I'd like to order for home delivery. Could you help me with the products, price and delivery details?";
 
 export const GENERAL_MESSAGE = "Hi Little Paws Pet Shop, I'd like to ask about your products.";
 
