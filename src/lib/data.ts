@@ -32,6 +32,10 @@ export function productMessage(name: string) {
   return `Hi Little Paws Pet Shop, I'm interested in ${name}. Could you please share the price and availability?`;
 }
 
+export function orderMessage(name: string, price: number | null) {
+  return `Hi Little Paws Pet Shop, I'd like to order ${name}${price !== null ? ` (₹${price})` : ""}. Could you please confirm the price, availability and delivery?`;
+}
+
 export const img = (id: string, w = 900) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 

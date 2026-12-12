@@ -1,21 +1,43 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { CATEGORIES, PRODUCTS, img, productMessage, waLink, type Product } from "@/lib/data";
-import { T } from "./LangProvider";
+import { productMessage, waLink } from "@/lib/data";
+import { ProductModal, srcOf } from "./ProductModal";
+import { STATUSES } from "@/lib/status";
+import type { CatalogCategory, CatalogProduct } from "@/lib/catalog";
 import { SectionHeading } from "./SectionHeading";
+import { T } from "./LangProvider";
 import { WhatsAppIcon } from "./Icons";
 
-function ProductCard({ p }: { p: Product }) {
+const badge: Record<string, string> = {
+  available: "bg-green-600 text-white",
+  out_of_stock: "bg-red-600 text-white",
+  coming_soon: "bg-blue-600 text-white",
+};
+
+function ProductCard({ p, onOpen }: { p: CatalogProduct; onOpen: () => void }) {
+  const unoptimized = p.image.startsWith("/api/");
+  const status = STATUSES.find((s) => s.value === p.status);
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-md ring-1 ring-forest/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-      <div className="relative aspect-square overflow-hidden sm:aspect-[4/3]">
-        <Image src={p.image.startsWith("/") ? p.image : img(p.image, 600)} alt={p.alt} fill loading="lazy" sizes="(min-width:1024px) 270px, (min-width:640px) 33vw, 50vw" className="object-cover" />
+      <div onClick={onOpen} className="relative aspect-square cursor-pointer overflow-hidden sm:aspect-[4/3]">
+        <Image src={srcOf(p.image)} alt={p.alt} fill unoptimized={unoptimized} loading="lazy" sizes="(min-width:1024px) 270px, (min-width:640px) 33vw, 50vw" className="object-cover" />
+        {p.images.length > 1 && <span className="absolute right-2 bottom-2 rounded-full bg-black/60 px-2 py-0.5 text-xs font-bold text-white">1/{p.images.length}</span>}
+        {badge[p.status] && (
+          <span className={`absolute top-2 left-2 rounded-full px-2.5 py-1 text-xs font-extrabold ${badge[p.status]}`}>
+            <T>{status?.label ?? ""}</T>
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <p className="text-xs font-extrabold tracking-wide text-amber-dark uppercase"><T>{p.category}</T></p>
-        <h3 className="mt-1 text-base leading-tight font-semibold text-forest sm:text-lg"><T>{p.name}</T></h3>
-        <p className="mt-1 mb-3 text-xs text-ink/70 sm:text-sm"><T>Ask for price & availability</T></p>
+        <h3 className="mt-1 text-base leading-tight font-semibold text-forest sm:text-lg">
+          <button type="button" onClick={onOpen} aria-label={`View details for ${p.name}`} className="text-left hover:underline"><T>{p.name}</T></button>
+        </h3>
+        {p.details && <p className="mt-1 line-clamp-3 text-xs text-ink/70 sm:text-sm">{p.details}</p>}
+        <p className="mt-1 mb-3 text-xs font-bold text-ink/70 sm:text-sm">
+          {p.price !== null ? <>₹{p.price.toLocaleString("en-IN")}</> : <T>Ask for price & availability</T>}
+        </p>
         <a
           href={waLink(productMessage(p.name))}
           target="_blank"
@@ -30,10 +52,11 @@ function ProductCard({ p }: { p: Product }) {
   );
 }
 
-export function Products() {
+export function Products({ categories, products }: { categories: CatalogCategory[]; products: CatalogProduct[] }) {
   const [cat, setCat] = useState("all");
-  const list = cat === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.categoryId === cat);
-  const tabs = [{ id: "all", title: "All" }, ...CATEGORIES.map((c) => ({ id: c.id, title: c.title }))];
+  const [open, setOpen] = useState<CatalogProduct | null>(null);
+  const list = cat === "all" ? products : products.filter((p) => String(p.categoryId) === cat);
+  const tabs = [{ id: "all", title: "All" }, ...categories.map((c) => ({ id: String(c.id), title: c.title }))];
   return (
     <section id="shop" className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
       <SectionHeading eyebrow="Our Products" title="Shop by product type">
@@ -55,8 +78,10 @@ export function Products() {
       <p className="mb-4 text-center text-xs text-ink/50"><T>Photos are illustrative stock images.</T></p>
       <p className="sr-only" aria-live="polite">{list.length} products shown</p>
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {list.map((p) => <ProductCard key={`${p.categoryId}-${p.name}`} p={p} />)}
+        {list.map((p) => <ProductCard key={p.id} p={p} onOpen={() => setOpen(p)} />)}
       </div>
+      {open && <ProductModal product={open} onClose={() => setOpen(null)} />}
+      {!list.length && <p className="py-10 text-center text-ink/60">No products in this category yet.</p>}
     </section>
   );
 }

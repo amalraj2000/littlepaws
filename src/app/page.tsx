@@ -5,23 +5,25 @@ import { Products } from "@/components/Products";
 import { Why, About, Gallery, Reviews, Delivery } from "@/components/WhyAbout";
 import { Contact } from "@/components/Contact";
 import { Footer, FloatingWhatsApp } from "@/components/Footer";
+import { getCatalog } from "@/lib/catalog";
 
-export default function Home() {
+export default async function Home() {
+  const { categories, products } = await getCatalog();
   return (
     <>
       <Navbar />
       <main>
         <Hero />
-        <Products />
+        <Products categories={categories} products={products} />
         <Delivery />
-        <Categories />
+        <Categories categories={categories} products={products} />
         <Why />
         <About />
         <Gallery />
         <Reviews />
         <Contact />
       </main>
-      <Footer />
+      <Footer categories={categories} />
       <FloatingWhatsApp />
     </>
   );

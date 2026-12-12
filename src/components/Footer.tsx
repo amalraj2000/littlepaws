@@ -1,9 +1,11 @@
-import { CATEGORIES, DIRECTIONS_URL, GENERAL_MESSAGE, SHOP, waLink } from "@/lib/data";
+import { DIRECTIONS_URL, GENERAL_MESSAGE, SHOP, waLink } from "@/lib/data";
 import { Logo } from "./Navbar";
 import { T } from "./LangProvider";
 import { InstagramIcon, WhatsAppIcon } from "./Icons";
 
-export function Footer() {
+import type { CatalogCategory } from "@/lib/catalog";
+
+export function Footer({ categories }: { categories: CatalogCategory[] }) {
   return (
     <footer className="bg-forest-dark text-white/85">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -22,7 +24,7 @@ export function Footer() {
         <div>
           <h2 className="font-display text-lg font-semibold text-white"><T>Categories</T></h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {CATEGORIES.map((c) => <li key={c.id}><a href="#categories" className="hover:text-amber"><T>{c.title}</T></a></li>)}
+            {categories.map((c) => <li key={c.id}><a href="#categories" className="hover:text-amber"><T>{c.title}</T></a></li>)}
           </ul>
         </div>
         <div className="text-sm">
@@ -43,7 +45,10 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p className="border-t border-white/10 py-5 text-center text-xs">© 2026 {SHOP.name}. <T>All rights reserved.</T></p>
+      <div className="flex flex-col items-center justify-center gap-2 border-t border-white/10 py-5 text-xs sm:flex-row sm:gap-6">
+        <p>© 2026 {SHOP.name}. <T>All rights reserved.</T></p>
+        <a href="/admin/login" className="inline-flex min-h-8 items-center rounded-full border border-white/30 px-3 py-1 font-bold hover:border-amber hover:text-amber"><T>Admin login</T></a>
+      </div>
     </footer>
   );
 }
