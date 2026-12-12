@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { DIRECTIONS_URL, MAP_EMBED_URL, SHOP, waLink } from "@/lib/data";
 import { ButtonLink } from "./Button";
-import { PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
+import { InstagramIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import { SectionHeading } from "./SectionHeading";
 
 const field = "mt-1 w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-ink focus:border-forest";
@@ -40,6 +40,7 @@ export function Contact() {
               <ButtonLink href={waLink()} variant="whatsapp" external><WhatsAppIcon /> WhatsApp</ButtonLink>
               <ButtonLink href={`tel:${SHOP.phoneTel}`} variant="outline"><PhoneIcon /> Call</ButtonLink>
               <ButtonLink href={DIRECTIONS_URL} variant="accent" external><PinIcon /> Get Directions</ButtonLink>
+              <ButtonLink href={SHOP.instagram} variant="outline" external><InstagramIcon /> Instagram</ButtonLink>
             </div>
           </div>
           <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-md ring-1 ring-forest/5">

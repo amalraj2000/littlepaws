@@ -9,6 +9,7 @@ export const SHOP = {
   whatsapp: "919072683385",
   phone2Display: "+91 89434 10634",
   phone2Tel: "+918943410634",
+  instagram: "https://www.instagram.com/i.am.littlepaws",
   landmark: "Near Bharath Petrol Pump, Palazhi",
 };
 

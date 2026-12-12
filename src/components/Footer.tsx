@@ -1,6 +1,6 @@
 import { CATEGORIES, DIRECTIONS_URL, GENERAL_MESSAGE, SHOP, waLink } from "@/lib/data";
 import { Logo } from "./Navbar";
-import { WhatsAppIcon } from "./Icons";
+import { InstagramIcon, WhatsAppIcon } from "./Icons";
 
 export function Footer() {
   return (
@@ -33,6 +33,11 @@ export function Footer() {
           <a href={waLink(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#128C4A] px-5 py-2 font-bold text-white hover:bg-[#0d6e3a]">
             <WhatsAppIcon /> WhatsApp Us
           </a>
+          <p className="mt-3">
+            <a href={SHOP.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-bold hover:text-amber">
+              <InstagramIcon /> @i.am.littlepaws
+            </a>
+          </p>
         </div>
       </div>
       <p className="border-t border-white/10 py-5 text-center text-xs">© 2026 {SHOP.name}. All rights reserved.</p>

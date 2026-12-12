@@ -25,6 +25,7 @@ const jsonLd = {
   "@type": "PetStore",
   name: SHOP.name,
   telephone: SHOP.phoneTel,
+  sameAs: [SHOP.instagram],
   founder: { "@type": "Person", name: SHOP.owner },
   address: {
     "@type": "PostalAddress",
