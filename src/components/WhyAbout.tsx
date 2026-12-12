@@ -1,0 +1,82 @@
+import Image from "next/image";
+import { IMAGES, img } from "@/lib/data";
+import { SectionHeading } from "./SectionHeading";
+import { ButtonLink } from "./Button";
+
+const FEATURES = [
+  { icon: "🐾", title: "Products for Different Pets", text: "Essentials for dogs, cats, fish, and more." },
+  { icon: "🦴", title: "Everyday Pet Essentials", text: "Food, toys, accessories, and care products." },
+  { icon: "💬", title: "Friendly Assistance", text: "Contact the shop to ask about products and availability." },
+  { icon: "📍", title: "Local Pet Shop", text: "Conveniently located in Palazhi, Pantheeramkavu, Kozhikode." },
+];
+
+export function Why() {
+  return (
+    <section className="bg-forest py-16 text-white">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <p className="text-sm font-extrabold tracking-widest text-amber uppercase">Why Choose Little Paws?</p>
+          <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Your neighbourhood pet shop</h2>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((f) => (
+            <div key={f.title} className="rounded-3xl bg-white/10 p-6 ring-1 ring-white/15 transition duration-300 hover:-translate-y-1 hover:bg-white/15">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber text-2xl" aria-hidden="true">{f.icon}</span>
+              <h3 className="mt-4 text-xl font-semibold">{f.title}</h3>
+              <p className="mt-1 text-white/80">{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function About() {
+  return (
+    <section id="about" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
+      <div className="relative">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border-8 border-white shadow-xl">
+          <Image src={img(IMAGES.catDog, 900)} alt="A cat and a dog snuggling together in the grass" fill loading="lazy" sizes="(min-width:768px) 540px, 90vw" className="object-cover" />
+        </div>
+      </div>
+      <div>
+        <SectionHeadingLeft />
+        <p className="mt-4 text-ink/80">
+          Little Paws Pet Shop helps pet owners find food, accessories, and everyday essentials for their beloved animals, whether you share your home with a dog, a cat, a tank of fish, or another small companion.
+        </p>
+        <p className="mt-3 text-ink/80">
+          The shop is owned by Salil and is located in Palazhi, Pantheeramkavu, Kozhikode. Drop in, or message on WhatsApp to ask about products and availability.
+        </p>
+        <div className="mt-6"><ButtonLink href="#contact" variant="accent">Get in Touch</ButtonLink></div>
+      </div>
+    </section>
+  );
+}
+
+function SectionHeadingLeft() {
+  return (
+    <>
+      <p className="text-sm font-extrabold tracking-widest text-amber-dark uppercase">About Us</p>
+      <h2 className="mt-2 text-3xl font-semibold text-forest sm:text-4xl">A Little More Love for Every Paw.</h2>
+    </>
+  );
+}
+
+export function Reviews() {
+  return (
+    <section className="bg-sand/60 py-16">
+      <div className="mx-auto max-w-6xl px-4">
+        <SectionHeading eyebrow="Customer Reviews" title="Kind words from pet parents" />
+        <div className="grid gap-5 md:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <figure key={i} className="rounded-3xl border-2 border-dashed border-forest/25 bg-white/70 p-6">
+              <blockquote className="text-ink/60 italic">Customer feedback will appear here once genuine reviews are collected.</blockquote>
+              <figcaption className="mt-4 text-sm font-bold text-ink/50">Placeholder, not a real review</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

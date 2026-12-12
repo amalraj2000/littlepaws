@@ -1,0 +1,47 @@
+import type { Metadata, Viewport } from "next";
+import { Nunito, Fredoka } from "next/font/google";
+import "./globals.css";
+import { SHOP } from "@/lib/data";
+
+const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], display: "swap" });
+const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], display: "swap" });
+
+const title = "Little Paws Pet Shop | Pet Food & Accessories in Kozhikode";
+const description =
+  "Little Paws Pet Shop in Palazhi, Pantheeramkavu, Kozhikode: pet food, toys, accessories and aquarium supplies for dogs, cats, fish and more. Enquire on WhatsApp.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  keywords: ["pet shop Kozhikode", "dog food Kozhikode", "cat food", "aquarium accessories", "Pantheeramkavu", "Palazhi"],
+  openGraph: { title, description, type: "website", locale: "en_IN", siteName: SHOP.name },
+};
+
+export const viewport: Viewport = { themeColor: "#1f5a3b" };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "PetStore",
+  name: SHOP.name,
+  telephone: SHOP.phoneTel,
+  founder: { "@type": "Person", name: SHOP.owner },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Palazhi, Pantheeramkavu",
+    addressLocality: "Kozhikode",
+    addressRegion: "Kerala",
+    postalCode: "673014",
+    addressCountry: "IN",
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${nunito.variable} ${fredoka.variable}`}>
+      <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {children}
+      </body>
+    </html>
+  );
+}
