@@ -5,10 +5,10 @@ import { Products } from "@/components/Products";
 import { Why, About, Gallery, Reviews, Delivery } from "@/components/WhyAbout";
 import { Contact } from "@/components/Contact";
 import { Footer, FloatingWhatsApp } from "@/components/Footer";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalogSafe } from "@/lib/catalog";
 
 export default async function Home() {
-  const { categories, products } = await getCatalog();
+  const { categories, products } = await getCatalogSafe();
   return (
     <>
       <Navbar />

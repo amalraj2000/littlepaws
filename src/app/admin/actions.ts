@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { checkCredentials, createSession, currentAdmin, destroySession, isAdmin, normalizeUsername } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
+import { missingEnv } from "@/lib/env";
 import { db, ensureDb } from "@/lib/db";
 import { STATUSES } from "@/lib/status";
 
@@ -13,7 +14,14 @@ const fail = (error: string): Result => ({ ok: false, error });
 export async function loginAction(_prev: { error?: string } | undefined, formData: FormData) {
   const username = String(formData.get("username") ?? "");
   const password = String(formData.get("password") ?? "");
-  const who = await checkCredentials(username, password);
+  const missing = missingEnv();
+  if (missing.length) return { error: `Server setup incomplete. Add these settings on your hosting platform and redeploy: ${missing.join(", ")}.` };
+  let who: string | null;
+  try {
+    who = await checkCredentials(username, password);
+  } catch {
+    return { error: "Could not reach the database. Check TURSO_DATABASE_URL and TURSO_AUTH_TOKEN, then try again." };
+  }
   if (!who) {
     await new Promise((r) => setTimeout(r, 600)); // slow down guessing
     return { error: "Wrong username or password." };

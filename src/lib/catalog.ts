@@ -78,3 +78,24 @@ export async function getAdmins(): Promise<AdminUser[]> {
   const res = await db().execute("SELECT id, username, created_at FROM admins ORDER BY id");
   return res.rows.map((r) => ({ id: Number(r.id), username: String(r.username), createdAt: String(r.created_at) }));
 }
+
+/** Home page data. If the database is unreachable, the site still loads (with the starter categories). */
+export async function getCatalogSafe() {
+  try {
+    return await getCatalog();
+  } catch (e) {
+    console.error("Catalog unavailable:", e instanceof Error ? e.message : e);
+    const { CATEGORIES } = await import("@/lib/data");
+    return {
+      categories: CATEGORIES.map((c, i) => ({
+        id: i + 1,
+        slug: c.id,
+        title: c.title,
+        blurb: c.blurb,
+        image: c.image.startsWith("/") ? c.image : `https://images.unsplash.com/photo-${c.image}?auto=format&fit=crop&w=800&q=75`,
+        alt: c.alt,
+      })) as CatalogCategory[],
+      products: [] as CatalogProduct[],
+    };
+  }
+}
