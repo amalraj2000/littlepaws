@@ -14,7 +14,7 @@
   --font-display: var(--font-fredoka);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 8rem; }
 body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-nunito), system-ui, sans-serif; }
 h1, h2, h3 { font-family: var(--font-fredoka), system-ui, sans-serif; letter-spacing: -0.01em; }
 

@@ -78,7 +78,7 @@ export const CATEGORIES: Category[] = [
     blurb: "Everything for curious, cuddly cats, from meals to playtime.",
     image: IMAGES.cat,
     alt: "Black and white cat resting its paws on a ledge",
-    items: ["Cat food", "Cat treats", "Cat toys", "Litter and litter accessories", "Feeding bowls", "Grooming products", "Collars and other accessories"],
+    items: ["Cat food", "Drools cat food", "Me-O cat food", "Cat treats", "Cat toys", "Litter and litter accessories", "Feeding bowls", "Grooming products", "Collars and other accessories"],
   },
   {
     id: "fish",

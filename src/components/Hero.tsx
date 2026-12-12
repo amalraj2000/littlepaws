@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "./Button";
 import { Paw, WhatsAppIcon } from "./Icons";
-import { GENERAL_MESSAGE, IMAGES, img, waLink } from "@/lib/data";
+import { GENERAL_MESSAGE, IMAGES, SHOP, img, waLink } from "@/lib/data";
 
 const HIGHLIGHTS = ["Food & Nutrition", "Toys & Accessories", "Care for Every Pet", "Home Delivery"];
 
@@ -10,7 +10,7 @@ export function Hero() {
     <section id="home" className="relative overflow-hidden">
       <Paw className="floaty absolute -left-6 top-24 h-24 w-24 text-forest/5" />
       <Paw className="floaty absolute bottom-10 right-1/3 h-16 w-16 text-amber/20" />
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-8 md:grid-cols-2 md:py-20">
         <div className="rise">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-leaf px-4 py-1.5 text-sm font-bold text-forest">
             <Paw className="h-4 w-4" /> Pet shop in Palazhi, Kozhikode
@@ -32,8 +32,11 @@ export function Hero() {
               <li key={h} className="flex items-center gap-2"><Paw className="h-4 w-4 text-amber-dark" />{h}</li>
             ))}
           </ul>
+          <p className="mt-5 inline-block rounded-2xl bg-amber/25 px-4 py-2 text-sm font-bold text-forest-dark">
+            Open {SHOP.hours} · {SHOP.hoursSunday}<br />Home delivery: call or WhatsApp to order
+          </p>
         </div>
-        <div className="relative mx-auto w-full max-w-lg pb-8 md:pb-0">
+        <div className="relative mx-auto w-full max-w-lg pb-4 md:pb-0">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border-8 border-white shadow-xl">
             <Image src={img(IMAGES.heroDogCat, 1000)} alt="A corgi and a small terrier running happily together" fill priority sizes="(min-width:768px) 480px, 90vw" className="object-cover" />
           </div>
